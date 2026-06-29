@@ -4,13 +4,13 @@ import threading
 from pynput.mouse import Button, Controller
 from pynput.keyboard import Listener, KeyCode
 
-# Config variables
-d = 0.001             # Delay between clicks
-btn = Button.left     # Mouse button to click
+# variables
+d = 0.001             
+btn = Button.left     
 
-# Hotkeys
-start_key = KeyCode(char='a')  # Start/stop key
-exit_key = KeyCode(char='b')   # Exit key
+# start / exit keys
+start_key = KeyCode(char='a')  
+exit_key = KeyCode(char='b')   
 
 class AutoClicker(threading.Thread):
     def __init__(self, d, btn):
@@ -36,14 +36,12 @@ class AutoClicker(threading.Thread):
                 mouse.click(self.btn)
                 time.sleep(self.d)
 
-# Create mouse controller
+
 mouse = Controller()
 
-# Create and start the auto-clicker thread
 clicker = AutoClicker(d, btn)
 clicker.start()
 
-# Keyboard listener function
 def on_press(k):
     if k == start_key:
         if clicker.clicking:
@@ -55,8 +53,8 @@ def on_press(k):
     elif k == exit_key:
         clicker.exit()
         print("[INFO] Exiting.")
-        return False  # Stop listener
+        return False  
 
-# Start listening for keyboard events
+# use listener to detect keyboard events
 with Listener(on_press=on_press) as listener:
     listener.join()
